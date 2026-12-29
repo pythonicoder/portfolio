@@ -3,6 +3,7 @@ import OpeningAnimation from "../components/OpeningAnimation";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import About from "../components/About";
+import Projects from "../components/Projects";
 import Skills from "../components/Skills";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
@@ -29,7 +30,7 @@ const Portfolio = () => {
   // Active section tracker
   useEffect(() => {
     if (loading) return;
-    const sections = ["home", "about", "skills", "contact"];
+    const sections = ["home", "about", "projects", "skills", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -119,12 +120,15 @@ const Portfolio = () => {
 
       <Navbar activeSection={active} />
 
-      <main className="relative" style={{ zIndex: 2 }}>
+      <main className="relative overflow-x-clip" style={{ zIndex: 2 }}>
         <div data-scroll-fade className="scroll-fade-target">
           <Hero />
         </div>
         <div data-scroll-fade className="scroll-fade-target">
           <About />
+        </div>
+        <div data-scroll-fade className="scroll-fade-target">
+          <Projects />
         </div>
         <div data-scroll-fade className="scroll-fade-target">
           <Skills />

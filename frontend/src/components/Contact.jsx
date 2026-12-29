@@ -1,7 +1,7 @@
 import React from "react";
 import { contactData, personalInfo } from "../mock";
 import { useLanguage } from "../context/LanguageContext";
-import { Mail, MapPin, Phone, Github, Linkedin, Instagram, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Phone, Github, Linkedin, ArrowUpRight } from "lucide-react";
 
 const Flag = ({ code, className = "" }) => {
   // Minimal inline SVG flags for TR and PL
@@ -29,7 +29,7 @@ const Flag = ({ code, className = "" }) => {
   return null;
 };
 
-const InfoCard = ({ icon: Icon, tileGradient, label, value, href, flag }) => {
+const InfoCard = ({ icon: Icon, tileGradient, label, labelLang, value, href, flag }) => {
   const content = (
     <>
       <div
@@ -41,14 +41,14 @@ const InfoCard = ({ icon: Icon, tileGradient, label, value, href, flag }) => {
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase text-neutral-400">
           {flag && <Flag code={flag} className="w-4 h-auto rounded-[2px] overflow-hidden" />}
-          <span>{label}</span>
+          <span lang={labelLang}>{label}</span>
         </div>
-        <div className="text-white text-base md:text-lg font-medium mt-1 truncate group-hover:text-[#f5d063] transition-colors">
+        <div className="text-white text-[15px] sm:text-base md:text-lg font-medium mt-1 truncate group-hover:text-[#f5d063] transition-colors">
           {value}
         </div>
       </div>
       {href && (
-        <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-gold group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+        <ArrowUpRight className="hidden sm:block w-4 h-4 text-neutral-600 group-hover:text-gold group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
       )}
     </>
   );
@@ -118,6 +118,7 @@ const Contact = () => {
       icon: Linkedin,
       tileGradient: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
       label: "LinkedIn",
+      labelLang: "en",
       value: personalInfo.linkedinHandle,
       href: personalInfo.links.linkedin,
       fullWidth: true,
@@ -127,17 +128,9 @@ const Contact = () => {
       icon: Github,
       tileGradient: "linear-gradient(135deg, #4b5563 0%, #1f2937 100%)",
       label: "GitHub",
+      labelLang: "en",
       value: personalInfo.githubHandle,
       href: personalInfo.links.github,
-      fullWidth: true,
-    },
-    {
-      key: "instagram",
-      icon: Instagram,
-      tileGradient: "linear-gradient(135deg, #ec4899 0%, #db2777 100%)",
-      label: "Instagram",
-      value: `@${personalInfo.instagram}`,
-      href: personalInfo.links.instagram,
       fullWidth: true,
     },
   ];
@@ -160,7 +153,7 @@ const Contact = () => {
         {/* Heading */}
         <div className="text-center mb-14">
           <div className="text-[11px] tracking-[0.5em] uppercase text-gold mb-4">
-            03 / {lang === "tr" ? "İletişim" : "Contact"}
+            04 / {lang === "tr" ? "İletişim" : "Contact"}
           </div>
           <h2 className="display-serif text-5xl md:text-7xl leading-[1.05] mb-6">
             <span className="gold-gradient-text">

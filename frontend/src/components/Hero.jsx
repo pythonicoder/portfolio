@@ -58,7 +58,7 @@ const FlipCard = ({ t, lang }) => {
           <div className="absolute inset-y-0 right-6 w-[1px] bg-gradient-to-b from-transparent via-[#d4af37]/20 to-transparent" />
 
           <div className="absolute top-5 left-5 right-5 flex items-center justify-between z-10">
-            <div className="text-[10px] tracking-[0.4em] uppercase text-white/80">
+            <div lang="en" className="text-[10px] tracking-[0.4em] uppercase text-white/80">
               / portrait
             </div>
             <div className="w-2 h-2 rounded-full bg-[#d4af37] shadow-[0_0_12px_#d4af37]" />
@@ -96,7 +96,7 @@ const FlipCard = ({ t, lang }) => {
           <div className="absolute inset-y-0 right-10 w-[1px] bg-gradient-to-b from-transparent via-[#d4af37]/20 to-transparent" />
 
           <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
-            <div className="text-[10px] tracking-[0.4em] uppercase text-neutral-400">
+            <div lang="en" className="text-[10px] tracking-[0.4em] uppercase text-neutral-400">
               / signature
             </div>
             <div className="w-2 h-2 rounded-full bg-[#d4af37] shadow-[0_0_12px_#d4af37]" />

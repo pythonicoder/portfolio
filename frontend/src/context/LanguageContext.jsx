@@ -10,6 +10,11 @@ export const LanguageProvider = ({ children }) => {
     if (saved === "tr" || saved === "en") setLang(saved);
   }, []);
 
+  // Keeps CSS uppercase correct for Turkish (i -> İ) and helps screen readers.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const toggleLang = () => {
     setLang((prev) => {
       const next = prev === "tr" ? "en" : "tr";

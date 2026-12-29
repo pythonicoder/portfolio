@@ -4,7 +4,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { Github, Heart, Linkedin, Mail } from "lucide-react";
 
 const Footer = () => {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -57,7 +57,6 @@ const Footer = () => {
           <div className="flex items-center gap-1.5">
             <span>{t(uiStrings.footerBuilt)}</span>
             <Heart className="w-3.5 h-3.5 text-gold fill-[#d4af37]" />
-            <span>{lang === "tr" ? "ile" : ""}</span>
           </div>
         </div>
       </div>

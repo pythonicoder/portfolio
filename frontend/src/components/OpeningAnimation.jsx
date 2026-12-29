@@ -72,7 +72,7 @@ const OpeningAnimation = ({ onFinish }) => {
       </div>
 
       <div className="relative z-10 text-center px-6">
-        <div className="text-[11px] md:text-xs tracking-[0.5em] text-gold uppercase mb-6 opacity-80">
+        <div lang="en" className="text-[11px] md:text-xs tracking-[0.5em] text-gold uppercase mb-6 opacity-80">
           Portfolio · {new Date().getFullYear()}
         </div>
 

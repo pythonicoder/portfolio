@@ -44,7 +44,7 @@ const Navbar = ({ activeSection }) => {
             <span className="absolute inset-0 rounded-full" style={{ boxShadow: "0 0 18px -6px rgba(212,175,55,0.55)" }} />
           </div>
           <div className="hidden sm:block leading-tight text-left">
-            <div className="text-xs tracking-[0.35em] uppercase text-neutral-500">Portfolio</div>
+            <div lang="en" className="text-xs tracking-[0.35em] uppercase text-neutral-500">Portfolio</div>
             <div className="display-serif text-base text-white">{personalInfo.name}</div>
           </div>
         </button>
